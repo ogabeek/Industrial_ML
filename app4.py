@@ -170,7 +170,7 @@ with st.form("prediction_form"):
                 format_func=lambda x, f=feat: (
                     f"✅ {x} ({impact_info[f][x]*100:.2f}% positive)"
                     if impact_info.get(f,{}).get(x,0)>=display_threshold
-                    else f"❌ {x} ({impact_info.get(f,{}).get(x,0)*100:.2f}% positive)"
+                    else f"❌ {x} ({impact_info.get(f,{}).get(x,0)*100:.2f}% )"
                 ) if x in impact_info.get(feat,{}) else x
             )
     # Numeric with gauges
@@ -209,7 +209,7 @@ if submitted:
     # Show progress as percentage
     st.progress(int(proba * 100))
     st.metric(label="Chance of Acceptance", value=f"{proba:.2%}")
-    if proba >= display_threshold:
+    if proba >= 10:
         st.balloons()
     else:
         st.snow()
